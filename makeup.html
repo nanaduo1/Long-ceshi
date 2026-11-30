@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>我的妆容管理</title>
+    <meta name="theme-color" content="#F7F2F4">
+    <link rel="apple-touch-icon" href="/images/icon.png">
+    <link rel="shortcut icon" href="/images/icon.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", Helvetica, Arial, sans-serif;
+            background-color: #F7F2F4; color: #2B1B22; padding-bottom: 40px;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+        .shadow-apple { box-shadow: 0 4px 20px rgba(92,51,70,0.07), 0 1px 4px rgba(92,51,70,0.04); }
+        .card { background: white; border-radius: 20px; padding: 20px; margin-bottom: 16px; }
+        .serif-cn { font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        section[id] { scroll-margin-top: 12px; }
+    </style>
+</head>
+<body id="top" class="p-4 max-w-sm mx-auto">
+
+    <!-- 页头 -->
+    <div class="mt-4 mb-5 flex justify-between items-start px-1">
+        <div>
+            <div class="flex items-center gap-2 mb-1">
+                <div class="w-1.5 h-1.5 rounded-full bg-[#C76D87]"></div>
+                <p class="text-[10px] text-[#A88A96] font-bold tracking-[0.22em] uppercase">Personal Image · 2026</p>
+            </div>
+            <h1 class="text-2xl font-extrabold text-[#2B1B22] tracking-tight">我的妆容管理</h1>
+        </div>
+        <a href="index.html" aria-label="返回首页" class="bg-white p-2.5 rounded-full shadow-sm active:scale-95 transition text-[#8A7180]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        </a>
+    </div>
+
+    <!-- 主视觉 -->
+    <section class="relative overflow-hidden rounded-3xl shadow-apple mb-4 px-6 py-7 text-white" style="background: linear-gradient(135deg, #2E1B26 0%, #5A3045 55%, #8E526B 100%);">
+        <div class="absolute -top-12 -right-10 w-40 h-40 rounded-full bg-[#E8C9A0]/20 blur-2xl"></div>
+        <div class="absolute -bottom-16 -left-12 w-40 h-40 rounded-full bg-[#C76D87]/30 blur-3xl"></div>
+
+        <p class="relative text-[9px] font-bold tracking-[0.3em] text-[#E8C9A0]/80">PERSONAL IMAGE REBUILD</p>
+        <h2 class="relative serif-cn text-[27px] leading-[1.4] font-bold mt-3">清冷知性，<br>是<span class="text-[#E8C9A0]">最省力</span>的那条路</h2>
+        <p class="relative text-[11px] leading-relaxed text-white/70 mt-3">不追求把你改成网红脸。从骨相与五官数据出发，找到真正的优势区间，把发型、妆容、色彩、版型、体态拆成可执行的动作。</p>
+        <p class="relative text-[11px] font-bold text-[#F3DCC0] mt-2">原则：放大辨识度，而不是覆盖它。</p>
+
+        <div class="relative grid grid-cols-2 gap-2 mt-5">
+            <div class="bg-white/[0.07] border border-white/10 rounded-xl px-2.5 py-2">
+                <p class="text-[8px] text-white/45 font-bold tracking-wider">FACE SHAPE · 脸型</p>
+                <p class="text-[11px] font-bold mt-1">长鹅蛋 · 偏方</p>
+            </div>
+            <div class="bg-white/[0.07] border border-white/10 rounded-xl px-2.5 py-2">
+                <p class="text-[8px] text-white/45 font-bold tracking-wider">KEY ISSUE · 关键</p>
+                <p class="text-[11px] font-bold mt-1">上庭偏长 · 发根扁塌</p>
+            </div>
+            <div class="bg-white/[0.07] border border-white/10 rounded-xl px-2.5 py-2">
+                <p class="text-[8px] text-white/45 font-bold tracking-wider">BEST MOVE · 最优解</p>
+                <p class="text-[11px] font-bold mt-1">侧分八字 + 蓬松发根</p>
+            </div>
+            <div class="bg-white/[0.07] border border-white/10 rounded-xl px-2.5 py-2">
+                <p class="text-[8px] text-white/45 font-bold tracking-wider">AVOID · 回避</p>
+                <p class="text-[11px] font-bold mt-1">中分贴头皮 · 荧光色</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 快速导航 -->
+    <nav class="flex gap-2 overflow-x-auto no-scrollbar pb-1 mb-2 -mx-1 px-1">
+        <a href="#face" class="shrink-0 bg-white text-[#6B4657] text-[11px] font-bold px-3.5 py-2 rounded-full shadow-sm border border-[#F0E4E8] active:scale-95 transition">01 面部</a>
+        <a href="#hair" class="shrink-0 bg-white text-[#6B4657] text-[11px] font-bold px-3.5 py-2 rounded-full shadow-sm border border-[#F0E4E8] active:scale-95 transition">02 发型</a>
+        <a href="#makeup" class="shrink-0 bg-white text-[#6B4657] text-[11px] font-bold px-3.5 py-2 rounded-full shadow-sm border border-[#F0E4E8] active:scale-95 transition">03 妆容护肤</a>
+        <a href="#color" class="shrink-0 bg-white text-[#6B4657] text-[11px] font-bold px-3.5 py-2 rounded-full shadow-sm border border-[#F0E4E8] active:scale-95 transition">04 色彩</a>
+        <a href="#outfit" class="shrink-0 bg-white text-[#6B4657] text-[11px] font-bold px-3.5 py-2 rounded-full shadow-sm border border-[#F0E4E8] active:scale-95 transition">05 穿搭</a>
+        <a href="#posture" class="shrink-0 bg-white text-[#6B4657] text-[11px] font-bold px-3.5 py-2 rounded-full shadow-sm border border-[#F0E4E8] active:scale-95 transition">06 体态</a>
+        <a href="#plan" class="shrink-0 bg-white text-[#6B4657] text-[11px] font-bold px-3.5 py-2 rounded-full shadow-sm border border-[#F0E4E8] active:scale-95 transition">07 执行</a>
+    </nav>
+
+    <!-- 01 基础面部分析 -->
+    <section id="face">
+        <div class="flex items-center gap-2 mb-3 px-1 mt-6">
+            <span class="serif-cn text-[15px] font-bold text-[#C08A9C]">01</span>
+            <h2 class="text-[15px] font-extrabold text-[#2B1B22]">基础面部分析</h2>
+            <span class="flex-1 h-px bg-[#EADCE1]"></span>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-[13px] font-extrabold">脸型与骨相</h3>
+                <span class="text-[8px] font-bold tracking-[0.18em] text-[#C08A9C]">FACE SHAPE</span>
+            </div>
+            <p class="text-[11px] leading-relaxed text-[#6E5663]">正面是纵向偏长的鹅蛋脸，下颌转角略方、下巴平缓。颧弓不外扩，面中相对平坦，属于「皮肉包裹骨」偏少的类型 —— 光线一硬、妆一厚就显凹陷，日常更需要柔光和雾面质感托住面中。</p>
+            <div class="mt-3">
+                <div class="flex justify-between items-baseline gap-3 py-2 border-b border-dashed border-[#F0E4E8]">
+                    <span class="text-[10px] text-[#9A8390] shrink-0">脸型</span>
+                    <span class="text-[10px] font-bold text-[#3B2833] text-right">长鹅蛋（约 1.35 : 1）</span>
+                </div>
+                <div class="flex justify-between items-baseline gap-3 py-2 border-b border-dashed border-[#F0E4E8]">
+                    <span class="text-[10px] text-[#9A8390] shrink-0">下颌线</span>
+                    <span class="text-[10px] font-bold text-[#3B2833] text-right">转角略方、下巴平缓</span>
+                </div>
+                <div class="flex justify-between items-baseline gap-3 py-2 border-b border-dashed border-[#F0E4E8]">
+                    <span class="text-[10px] text-[#9A8390] shrink-0">颅顶 / 发际</span>
+                    <span class="text-[10px] font-bold text-[#3B2833] text-right">发际线偏高、发根易扁塌</span>
+                </div>
+                <div class="flex justify-between items-baseline gap-3 py-2 border-b border-dashed border-[#F0E4E8]">
+                    <span class="text-[10px] text-[#9A8390] shrink-0">面中</span>
+                    <span class="text-[10px] font-bold text-[#3B2833] text-right">偏平，需要高光提亮托起</span>
+                </div>
+                <div class="flex justify-between items-baseline gap-3 pt-2">
+                    <span class="text-[10px] text-[#9A8390] shrink-0">对称度</span>
+                    <span class="text-[10px] font-bold text-[#3B2833] text-right">整体对称，右侧下颌稍宽</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-[13px] font-extrabold">三庭五眼</h3>
+                <span class="text-[8px] font-bold tracking-[0.18em] text-[#C08A9C]">PROPORTION</span>
+            </div>
+            <p class="text-[11px] leading-relaxed text-[#6E5663]">三庭里中庭最长、下庭最短，这是「成熟感」和「清冷感」的主要来源，也是显老的隐性原因。改法不是硬拉长下巴，而是用发型和眉毛把视觉重心往上挪。</p>
+
+            <div class="mt-4">
+                <div class="flex h-2 rounded-full overflow-hidden">
+                    <div class="bg-[#E7C3B4]" style="width: 34%"></div>
+                    <div class="bg-[#C76D87]" style="width: 38%"></div>
+                    <div class="bg-[#8E526B]" style="width: 28%"></div>
+                </div>
+                <div class="flex text-[9px] font-bold text-[#9A8390] mt-1.5">
+                    <span class="text-center" style="width: 34%">上庭 34%</span>
+                    <span class="text-center text-[#B0576F]" style="width: 38%">中庭 38%</span>
+                    <span class="text-center" style="width: 28%">下庭 28%</span>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <div class="flex justify-between items-baseline gap-3 py-2 border-b border-dashed border-[#F0E4E8]">
+                    <span class="text-[10px] text-[#9A8390] shrink-0">五眼 · 眼距</span>
+                    <span class="text-[10px] font-bold text-[#3B2833] text-right">约 1.1 眼宽，略宽</span>
+                </div>
+                <div class="flex justify-between items-baseline gap-3 py-2 border-b border-dashed border-[#F0E4E8]">
+                    <span class="text-[10px] text-[#9A8390] shrink-0">眼裂</span>
+                    <span class="text-[10px] font-bold text-[#3B2833] text-right">细长型，横向偏窄</span>
+                </div>
+                <div class="flex justify-between items-baseline gap-3 pt-2">
+                    <span class="text-[10px] text-[#9A8390] shrink-0">结论</span>
+                    <span class="text-[10px] font-bold text-[#B0576F] text-right">宽眼距 + 长中庭 = 天生冷淡感</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="flex items-center justify-between mb-1">
+                <h3 class="text-[13px] font-extrabold">五官优劣拆解</h3>
+                <span class="text-[8px] font-bold tracking-[0.18em] text-[#C08A9C]">FEATURES</span>
+            </div>
+
+            <div class="py-3 border-b border-dashed border-[#F0E4E8]">
+                <div class="flex items-center gap-2 mb-1.5">
+                    <span class="text-[12px] font-extrabold text-[#3B2833]">眼睛</span>
+                    <span class="text-[9px] font-bold text-[#B0576F] bg-[#FBF0F3] px-1.5 py-0.5 rounded">最大优势</span>
+                </div>
+                <p class="text-[10px] leading-relaxed text-[#7D6672]">内双 / 偏单，眼裂细长，上眼睑有一点厚度，眼尾平缓不上扬，眼距略宽，眼神沉静。</p>
+                <p class="text-[10px] leading-relaxed text-[#3B2833] mt-1"><span class="font-bold text-[#B0576F]">改造 → </span>不要硬贴大双眼皮，走「细长内双 + 深棕眼影加重眼尾」的清冷路线更有辨识度。</p>
+            </div>
+
+            <div class="py-3 border-b border-dashed border-[#F0E4E8]">
+                <div class="flex items-center gap-2 mb-1.5">
+                    <span class="text-[12px] font-extrabold text-[#3B2833]">眉毛</span>
+                    <span class="text-[9px] font-bold text-[#B0576F] bg-[#FBF0F3] px-1.5 py-0.5 rounded">性价比最高</span>
+                </div>
+                <p class="text-[10px] leading-relaxed text-[#7D6672]">眉骨平缓，原生眉偏平直、眉尾稀疏且颜色浅，眉峰位置偏外。</p>
+                <p class="text-[10px] leading-relaxed text-[#3B2833] mt-1"><span class="font-bold text-[#B0576F]">改造 → </span>补出眉峰并使眉峰后移 1/3，能立刻把中庭视觉压短，也救了精气神。</p>
+            </div>
+
+            <div class="py-3 border-b border-dashed border-[#F0E4E8]">
+                <div class="flex items-center gap-2 mb-1.5">
+                    <span class="text-[12px] font-extrabold text-[#3B2833]">鼻子</span>
+                    <span class="text-[9px] font-bold text-[#B0576F] bg-[#FBF0F3] px-1.5 py-0.5 rounded">保留亲和</span>
+                </div>
+                <p class="text-[10px] leading-relaxed text-[#7D6672]">山根偏低，鼻梁长度够，鼻头圆润有肉，鼻翼宽度略大于内眼角间距。</p>
+                <p class="text-[10px] leading-relaxed text-[#3B2833] mt-1"><span class="font-bold text-[#B0576F]">改造 → </span>不要画两道硬阴影。只在山根两侧分段修容、鼻头轻打高光，保留圆润的亲和感。</p>
+            </div>
+
+            <div class="py-3 border-b border-dashed border-[#F0E4E8]">
+                <div class="flex items-center gap-2 mb-1.5">
+                    <span class="text-[12px] font-extrabold text-[#3B2833]">唇</span>
+                    <span class="text-[9px] font-bold text-[#B0576F] bg-[#FBF0F3] px-1.5 py-0.5 rounded">补薄 · 提嘴角</span>
+                </div>
+                <p class="text-[10px] leading-relaxed text-[#7D6672]">唇偏薄，唇峰不明显，嘴角平、略带下垂，人中偏长。</p>
+                <p class="text-[10px] leading-relaxed text-[#3B2833] mt-1"><span class="font-bold text-[#B0576F]">改造 → </span>上唇微超界 0.5mm + 嘴角提亮；颜色选砖红 / 豆沙，别用浅粉裸色。</p>
+            </div>
+
+            <div class="pt-3">
+                <div class="flex items-center gap-2 mb-1.5">
+                    <span class="text-[12px] font-extrabold text-[#3B2833]">脸型留白</span>
+                    <span class="text-[9px] font-bold text-[#B0576F] bg-[#FBF0F3] px-1.5 py-0.5 rounded">刘海修饰</span>
+                </div>
+                <p class="text-[10px] leading-relaxed text-[#7D6672]">额头与太阳穴区域留白多，面颊两侧线条平直。</p>
+                <p class="text-[10px] leading-relaxed text-[#3B2833] mt-1"><span class="font-bold text-[#B0576F]">改造 → </span>侧分八字刘海遮掉额头 1/3，同时用发尾的外翻弧线补一点面颊体积。</p>
+            </div>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-[13px] font-extrabold">皮肤状态</h3>
+                <span class="text-[8px] font-bold tracking-[0.18em] text-[#C08A9C]">SKIN</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <div class="bg-[#FBF7F8] rounded-xl p-2.5 border border-[#F3E9ED]">
+                    <p class="text-[9px] font-bold text-[#B0576F] tracking-wider">T 区</p>
+                    <p class="text-[10px] leading-snug text-[#6E5663] mt-1">额头、鼻梁、下巴反光明显 → 油脂分泌旺盛</p>
+                </div>
+                <div class="bg-[#FBF7F8] rounded-xl p-2.5 border border-[#F3E9ED]">
+                    <p class="text-[9px] font-bold text-[#B0576F] tracking-wider">面颊</p>
+                    <p class="text-[10px] leading-snug text-[#6E5663] mt-1">偏干、略有暗沉，法令纹起点有阴影</p>
+                </div>
+                <div class="bg-[#FBF7F8] rounded-xl p-2.5 border border-[#F3E9ED]">
+                    <p class="text-[9px] font-bold text-[#B0576F] tracking-wider">肤色</p>
+                    <p class="text-[10px] leading-snug text-[#6E5663] mt-1">暖黄底、整体略不均，鼻翼两侧偏暗</p>
+                </div>
+                <div class="bg-[#FBF7F8] rounded-xl p-2.5 border border-[#F3E9ED]">
+                    <p class="text-[9px] font-bold text-[#B0576F] tracking-wider">眼周</p>
+                    <p class="text-[10px] leading-snug text-[#6E5663] mt-1">轻度色素沉着与阴影</p>
+                </div>
+                <div class="col-span-2 bg-[#FBF0F3] rounded-xl p-2.5 border border-[#F3E1E7]">
+                    <p class="text-[9px] font-bold text-[#B0576F] tracking-wider">辨识度</p>
+                    <p class="text-[10px] leading-snug text-[#6E5663] mt-1">面颊小痣 —— 建议保留，别遮</p>
+                </div>
+            </div>
+            <div class="mt-3 bg-[#3B2833] rounded-xl p-3">
+                <p class="text-[10px] leading-relaxed text-white/85"><span class="font-bold text-[#E8C9A0]">典型混油偏干（外油内干）：</span>油是表象，缺水与屏障受损才是底层原因。护肤主线不是「猛控油」，而是先修屏障、再温和提亮。</p>
+            </div>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="flex items-center justify-between mb-2">
+                <h3 class="text-[13px] font-extrabold">改造优先级</h3>
+                <span class="text-[8px] font-bold tracking-[0.18em] text-[#C08A9C]">PRIORITY</span>
+            </div>
+            <div class="flex items-center gap-3 py-2 border-b border-dashed border-[#F0E4E8]">
+                <span class="w-6 h-6 rounded-full bg-[#FBF0F3] text-[#B0576F] text-[10px] font-extrabold flex items-center justify-center shrink-0">1</span>
+                <div><p class="text-[11px] font-bold text-[#3B2833]">发型蓬松 + 额头修饰</p><p class="text-[9px] text-[#A88A96]">最高收益</p></div>
+            </div>
+            <div class="flex items-center gap-3 py-2 border-b border-dashed border-[#F0E4E8]">
+                <span class="w-6 h-6 rounded-full bg-[#FBF0F3] text-[#B0576F] text-[10px] font-extrabold flex items-center justify-center shrink-0">2</span>
+                <div><p class="text-[11px] font-bold text-[#3B2833]">底妆质感与肤色均匀度</p><p class="text-[9px] text-[#A88A96]">第二收益</p></div>
+            </div>
+            <div class="flex items-center gap-3 py-2 border-b border-dashed border-[#F0E4E8]">
+                <span class="w-6 h-6 rounded-full bg-[#FBF0F3] text-[#B0576F] text-[10px] font-extrabold flex items-center justify-center shrink-0">3</span>
+                <div><p class="text-[11px] font-bold text-[#3B2833]">眉形重构</p><p class="text-[9px] text-[#A88A96]">第三收益</p></div>
+            </div>
+            <div class="flex items-center gap-3 py-2">
+                <span class="w-6 h-6 rounded-full bg-[#FBF0F3] text-[#B0576F] text-[10px] font-extrabold flex items-center justify-center shrink-0">4</span>
+                <div><p class="text-[11px] font-bold text-[#3B2833]">体态（颈肩线条）</p><p class="text-[9px] text-[#A88A96]">长期收益</p></div>
+            </div>
+
+            <div class="mt-3 border-l-2 border-[#C76D87] bg-[#FBF0F3] rounded-r-xl p-3">
+                <p class="text-[10px] leading-relaxed text-[#6E5663]">底色是<b class="text-[#3B2833]">东方素净感 + 冷静的成熟感</b>，不是幼态、不是艳丽。甜妹风、粉感大眼妆、羊毛卷、糖果色会和你打架。高分区间：<b class="text-[#B0576F]">简约通勤、清冷文艺、轻熟质感</b>。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02 发型定制 -->
+    <section id="hair">
+        <div class="flex items-center gap-2 mb-3 px-1 mt-6">
+            <span class="serif-cn text-[15px] font-bold text-[#C08A9C]">02</span>
+            <h2 class="text-[15px] font-extrabold text-[#2B1B22]">发型定制</h2>
+            <span class="flex-1 h-px bg-[#EADCE1]"></span>
+        </div>
+
+        <div class="card shadow-apple">
+            <p class="text-[11px] leading-relaxed text-[#6E5663]">问题不是发量少，而是<b class="text-[#3B2833]">发根贴头皮 + 中分露全额</b>，把最需要修饰的上庭全部暴露了。三款方案都围绕「发根蓬松 + 不对称分线 + 修饰额头」来设计，任选其一都能立刻改善比例。</p>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="relative rounded-2xl overflow-hidden bg-[#EFE3E7]">
+                <img src="images/makeup/look-1.jpg" alt="层次锁骨发" class="w-full aspect-[4/5] object-cover" loading="lazy" onerror="this.remove()">
+                <span class="absolute top-2.5 left-2.5 bg-white/90 backdrop-blur text-[#8E526B] text-[10px] font-bold px-2 py-1 rounded-full">首选 · 日常</span>
+            </div>
+            <h3 class="text-[13px] font-extrabold mt-3">黑茶色层次锁骨发</h3>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="text-[9px] font-bold text-[#6E5663] bg-[#FBF7F8] border border-[#F0E4E8] px-2 py-1 rounded-md">长度 锁骨下 3–5cm</span>
+                <span class="text-[9px] font-bold text-[#6E5663] bg-[#FBF7F8] border border-[#F0E4E8] px-2 py-1 rounded-md">发尾 2cm 内扣</span>
+                <span class="text-[9px] font-bold text-[#6E5663] bg-[#FBF7F8] border border-[#F0E4E8] px-2 py-1 rounded-md">黑茶色 · 不漂</span>
+            </div>
+            <p class="text-[10px] leading-relaxed text-[#7D6672] mt-2">侧分八字刘海落在颧骨下方，遮住额头 1/3；层次剪让发量看起来更厚，脸自然显小。三款里最不需要维护的一款。</p>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="relative rounded-2xl overflow-hidden bg-[#EFE3E7]">
+                <img src="images/makeup/look-2.jpg" alt="法式大波浪" class="w-full aspect-[4/5] object-cover" loading="lazy" onerror="this.remove()">
+                <span class="absolute top-2.5 left-2.5 bg-white/90 backdrop-blur text-[#8E526B] text-[10px] font-bold px-2 py-1 rounded-full">气质 · 约会</span>
+            </div>
+            <h3 class="text-[13px] font-extrabold mt-3">法式大波浪中长发</h3>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="text-[9px] font-bold text-[#6E5663] bg-[#FBF7F8] border border-[#F0E4E8] px-2 py-1 rounded-md">长度 至胸口 60–65cm</span>
+                <span class="text-[9px] font-bold text-[#6E5663] bg-[#FBF7F8] border border-[#F0E4E8] px-2 py-1 rounded-md">大 C 型 · 颧骨下起卷</span>
+                <span class="text-[9px] font-bold text-[#6E5663] bg-[#FBF7F8] border border-[#F0E4E8] px-2 py-1 rounded-md">深棕黑 / 可可棕</span>
+            </div>
+            <p class="text-[10px] leading-relaxed text-[#7D6672] mt-2">横向体积能平衡长脸的纵向感，卷度起点必须压到颧骨以下，否则头顶会显大。适合想变柔和、有女人味的时候。</p>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="relative rounded-2xl overflow-hidden bg-[#EFE3E7]">
+                <img src="images/makeup/look-3.jpg" alt="齐颌短发" class="w-full aspect-[4/5] object-cover" loading="lazy" onerror="this.remove()">
+                <span class="absolute top-2.5 left-2.5 bg-white/90 backdrop-blur text-[#8E526B] text-[10px] font-bold px-2 py-1 rounded-full">利落 · 通勤</span>
+            </div>
+            <h3 class="text-[13px] font-extrabold mt-3">黑茶色齐颌短发</h3>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="text-[9px] font-bold text-[#6E5663] bg-[#FBF7F8] border border-[#F0E4E8] px-2 py-1 rounded-md">长度 下颌下 1–2cm</span>
+                <span class="text-[9px] font-bold text-[#6E5663] bg-[#FBF7F8] border border-[#F0E4E8] px-2 py-1 rounded-md">齐整微内扣</span>
+                <span class="text-[9px] font-bold text-[#6E5663] bg-[#FBF7F8] border border-[#F0E4E8] px-2 py-1 rounded-md">黑茶 / 冷棕</span>
+            </div>
+            <p class="text-[10px] leading-relaxed text-[#7D6672] mt-2">短发把视觉重心从「长脸」转到「颌线」，是最狠的比例解法。但要求下颌线条干净，且后脑必须做饱满弧度。</p>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-[13px] font-extrabold">日常打理步骤</h3>
+                <span class="text-[8px] font-bold tracking-[0.18em] text-[#C08A9C]">ROUTINE</span>
+            </div>
+            <div class="bg-[#FBF7F8] rounded-xl p-3 mb-2.5">
+                <div class="flex items-center justify-between mb-2">
+                    <p class="text-[10px] font-extrabold text-[#8E526B] tracking-wider">LOOK 01 · 锁骨发</p>
+                    <span class="text-[9px] font-bold text-white bg-[#C76D87] px-1.5 py-0.5 rounded">5 分钟</span>
+                </div>
+                <div class="space-y-1 text-[10px] leading-relaxed text-[#6E5663]">
+                    <p>① 吹到八分干，低头把所有头发往反方向吹，制造发根支撑。</p>
+                    <p>② 分线用锯齿梳划 Z 字，别拉直一条缝。</p>
+                    <p>③ 冷风定型 30 秒，发尾用圆梳往内卷一下即可。</p>
+                </div>
+            </div>
+            <div class="bg-[#FBF7F8] rounded-xl p-3 mb-2.5">
+                <div class="flex items-center justify-between mb-2">
+                    <p class="text-[10px] font-extrabold text-[#8E526B] tracking-wider">LOOK 02 · 大波浪</p>
+                    <span class="text-[9px] font-bold text-white bg-[#C76D87] px-1.5 py-0.5 rounded">8 分钟</span>
+                </div>
+                <div class="space-y-1 text-[10px] leading-relaxed text-[#6E5663]">
+                    <p>① 发根用卷发棒反向带 3 秒，先立起来。</p>
+                    <p>② 中段用 32mm 卷棒，向内卷 5 秒后绕出，别停顿。</p>
+                    <p>③ 冷却后再用手指拨松，最后喷少量轻定型雾。</p>
+                </div>
+            </div>
+            <div class="bg-[#FBF7F8] rounded-xl p-3">
+                <div class="flex items-center justify-between mb-2">
+                    <p class="text-[10px] font-extrabold text-[#8E526B] tracking-wider">LOOK 03 · 齐颌短发</p>
+                    <span class="text-[9px] font-bold text-white bg-[#C76D87] px-1.5 py-0.5 rounded">6 分钟</span>
+                </div>
+                <div class="space-y-1 text-[10px] leading-relaxed text-[#6E5663]">
+                    <p>① 后脑用圆梳 + 吹风机逆吹，撑出弧度。</p>
+                    <p>② 刘海用直板夹带一个 15° 的弯，别贴额头。</p>
+                    <p>③ 发尾用少量发蜡捏出纹理，收住毛躁。</p>
+                </div>
+            </div>
+
+            <div class="mt-3 bg-[#FDF2F3] border border-[#F6DDE0] rounded-xl p-3">
+                <p class="text-[10px] font-extrabold text-[#C0525E] mb-2 tracking-wider">明确避雷</p>
+                <div class="space-y-1.5">
+                    <p class="flex gap-2 text-[10px] text-[#7D5A5E] leading-relaxed"><span class="text-[#D97A86] font-bold">✕</span><span><b class="text-[#5C3438]">中分黑长直、全贴头皮</b>：把上庭完全暴露，三庭比例里最吃亏。</span></p>
+                    <p class="flex gap-2 text-[10px] text-[#7D5A5E] leading-relaxed"><span class="text-[#D97A86] font-bold">✕</span><span><b class="text-[#5C3438]">厚重齐刘海</b>：在额头压出一条横向的「块」，上脸更宽更闷。</span></p>
+                    <p class="flex gap-2 text-[10px] text-[#7D5A5E] leading-relaxed"><span class="text-[#D97A86] font-bold">✕</span><span><b class="text-[#5C3438]">小羊毛卷 / 玉米须</b>：细密小卷和大气的骨相冲突，容易显老。</span></p>
+                    <p class="flex gap-2 text-[10px] text-[#7D5A5E] leading-relaxed"><span class="text-[#D97A86] font-bold">✕</span><span><b class="text-[#5C3438]">漂浅到 8 度以上</b>：暖黄皮显脏，发质变差后蓬松度撑不住。</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03 妆容 + 护肤 -->
+    <section id="makeup">
+        <div class="flex items-center gap-2 mb-3 px-1 mt-6">
+            <span class="serif-cn text-[15px] font-bold text-[#C08A9C]">03</span>
+            <h2 class="text-[15px] font-extrabold text-[#2B1B22]">妆容 + 护肤方案</h2>
+            <span class="flex-1 h-px bg-[#EADCE1]"></span>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="relative rounded-2xl overflow-hidden bg-[#EFE3E7]">
+                <img src="images/makeup/makeup-look.jpg" alt="通勤妆容模拟效果" class="w-full aspect-square object-cover" loading="lazy" onerror="this.remove()">
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent px-3 pt-8 pb-2.5">
+                    <p class="text-[10px] font-bold text-white/90">模拟效果 · 清透雾面底妆 + 深棕眼尾 + 砖红唇</p>
+                </div>
+            </div>
+            <p class="text-[11px] leading-relaxed text-[#6E5663] mt-3">妆容目标不是「变大变甜」，而是<b class="text-[#3B2833]">把中庭压短、把眼神提亮、把气色托起来</b>。这套流程 10 分钟内能完成，适合每天上班。</p>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="flex items-center justify-between mb-1">
+                <h3 class="text-[13px] font-extrabold">通勤妆十步</h3>
+                <span class="text-[8px] font-bold tracking-[0.18em] text-[#C08A9C]">10 STEPS</span>
+            </div>
+            <div>
+                <div class="flex gap-2.5 py-2 border-b border-dashed border-[#F0E4E8]">
+                    <span class="w-5 h-5 shrink-0 rounded-full bg-[#3B2833] text-white text-[9px] font-bold flex items-center justify-center mt-0.5">1</span>
+                    <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">分区打底</b> · T 区用控油妆前，面颊用保湿妆前。混油皮全脸涂同一种，一定有一边出错。</p>
+                </div>
+                <div class="flex gap-2.5 py-2 border-b border-dashed border-[#F0E4E8]">
+                    <span class="w-5 h-5 shrink-0 rounded-full bg-[#3B2833] text-white text-[9px] font-bold flex items-center justify-center mt-0.5">2</span>
+                    <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">粉底</b> · 半哑光持妆型，T 区薄、面颊正常厚度。用湿海绵按压，别用刷子大面积推。</p>
+                </div>
+                <div class="flex gap-2.5 py-2 border-b border-dashed border-[#F0E4E8]">
+                    <span class="w-5 h-5 shrink-0 rounded-full bg-[#3B2833] text-white text-[9px] font-bold flex items-center justify-center mt-0.5">3</span>
+                    <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">遮瑕</b> · 眼下用蜜桃色校正再提亮；法令纹只提亮不厚涂，厚涂会卡纹。</p>
+                </div>
+                <div class="flex gap-2.5 py-2 border-b border-dashed border-[#F0E4E8]">
+                    <span class="w-5 h-5 shrink-0 rounded-full bg-[#3B2833] text-white text-[9px] font-bold flex items-center justify-center mt-0.5">4</span>
+                    <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">定妆</b> · T 区散粉轻压，面颊只用定妆喷雾。面颊扫粉会立刻显干纹。</p>
+                </div>
+                <div class="flex gap-2.5 py-2 border-b border-dashed border-[#F0E4E8]">
+                    <span class="w-5 h-5 shrink-0 rounded-full bg-[#B0576F] text-white text-[9px] font-bold flex items-center justify-center mt-0.5">5</span>
+                    <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">眉</b> · 雾感平眉略带 5° 上扬，眉峰后移到外 1/3，眉尾用眉粉扫出。<b class="text-[#B0576F]">这一步收益最大。</b></p>
+                </div>
+                <div class="flex gap-2.5 py-2 border-b border-dashed border-[#F0E4E8]">
+                    <span class="w-5 h-5 shrink-0 rounded-full bg-[#3B2833] text-white text-[9px] font-bold flex items-center justify-center mt-0.5">6</span>
+                    <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">眼影</b> · 哑光浅棕大面积消肿 → 深棕加深眼尾三角 → 下眼睑后 1/3 带一点。内双别用大面积珠光。</p>
+                </div>
+                <div class="flex gap-2.5 py-2 border-b border-dashed border-[#F0E4E8]">
+                    <span class="w-5 h-5 shrink-0 rounded-full bg-[#3B2833] text-white text-[9px] font-bold flex items-center justify-center mt-0.5">7</span>
+                    <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">眼线</b> · 内眼线填满睫毛根部，眼尾水平拉出 2–3mm。不要上挑，上挑会显凶。</p>
+                </div>
+                <div class="flex gap-2.5 py-2 border-b border-dashed border-[#F0E4E8]">
+                    <span class="w-5 h-5 shrink-0 rounded-full bg-[#3B2833] text-white text-[9px] font-bold flex items-center justify-center mt-0.5">8</span>
+                    <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">睫毛</b> · 夹翘 + 纤长型，重点刷眼尾，把眼型往横向拉长。</p>
+                </div>
+                <div class="flex gap-2.5 py-2 border-b border-dashed border-[#F0E4E8]">
+                    <span class="w-5 h-5 shrink-0 rounded-full bg-[#3B2833] text-white text-[9px] font-bold flex items-center justify-center mt-0.5">9</span>
+                    <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">修容 / 腮红</b> · 山根两侧分段轻扫、鼻头一点高光；腮红打在颧骨外上方，杏色或豆沙，向上斜扫提气。</p>
+                </div>
+                <div class="flex gap-2.5 py-2">
+                    <span class="w-5 h-5 shrink-0 rounded-full bg-[#3B2833] text-white text-[9px] font-bold flex items-center justify-center mt-0.5">10</span>
+                    <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">唇</b> · 砖红 / 豆沙哑光，上唇超界 0.5mm，嘴角用遮瑕提亮，压下嘴角的垂感。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-[13px] font-extrabold">护肤主线</h3>
+                <span class="text-[8px] font-bold tracking-[0.18em] text-[#C08A9C]">SKINCARE</span>
+            </div>
+            <div class="bg-[#FBF0F3] rounded-xl p-3 mb-3">
+                <p class="text-[10px] font-bold text-[#B0576F]">先修屏障，再谈提亮</p>
+            </div>
+            <div>
+                <div class="py-2.5 border-b border-dashed border-[#F0E4E8]">
+                    <div class="flex items-baseline gap-2"><span class="text-[11px] font-extrabold text-[#3B2833] shrink-0">洁面</span><span class="text-[9px] text-[#B0576F] font-bold">氨基酸复配型 · 弱酸性</span></div>
+                    <p class="text-[10px] leading-relaxed text-[#7D6672] mt-1">早间 T 区重点、面颊轻带过；晚间才全脸认真洗。避开皂基和磨砂。</p>
+                </div>
+                <div class="py-2.5 border-b border-dashed border-[#F0E4E8]">
+                    <div class="flex items-baseline gap-2"><span class="text-[11px] font-extrabold text-[#3B2833] shrink-0">水</span><span class="text-[9px] text-[#B0576F] font-bold">温和保湿 / 舒缓 · 无高浓度酒精</span></div>
+                    <p class="text-[10px] leading-relaxed text-[#7D6672] mt-1">用手按压两遍，第二遍只压面颊。T 区一遍就够。</p>
+                </div>
+                <div class="py-2.5 border-b border-dashed border-[#F0E4E8]">
+                    <div class="flex items-baseline gap-2"><span class="text-[11px] font-extrabold text-[#3B2833] shrink-0">精华·提亮</span><span class="text-[9px] text-[#B0576F] font-bold">烟酰胺 / 传明酸 / 维 C 衍生物</span></div>
+                    <p class="text-[10px] leading-relaxed text-[#7D6672] mt-1">只放在晚间，且从低浓度起步。白天用要严格防晒。</p>
+                </div>
+                <div class="py-2.5 border-b border-dashed border-[#F0E4E8]">
+                    <div class="flex items-baseline gap-2"><span class="text-[11px] font-extrabold text-[#3B2833] shrink-0">精华·修护</span><span class="text-[9px] text-[#B0576F] font-bold">神经酰胺 / 泛醇 / 积雪草</span></div>
+                    <p class="text-[10px] leading-relaxed text-[#7D6672] mt-1">混油偏干的刚需，比控油重要。面颊可以每天用。</p>
+                </div>
+                <div class="py-2.5 border-b border-dashed border-[#F0E4E8]">
+                    <div class="flex items-baseline gap-2"><span class="text-[11px] font-extrabold text-[#3B2833] shrink-0">乳 / 霜</span><span class="text-[9px] text-[#B0576F] font-bold">T 区清爽乳液 · 面颊滋润霜</span></div>
+                    <p class="text-[10px] leading-relaxed text-[#7D6672] mt-1">分区涂。冬天脸颊一定要有霜，只涂乳液锁不住水。</p>
+                </div>
+                <div class="pt-2.5">
+                    <div class="flex items-baseline gap-2"><span class="text-[11px] font-extrabold text-[#3B2833] shrink-0">防晒</span><span class="text-[9px] text-[#B0576F] font-bold">水感 / 摇摇乐 · 不搓泥</span></div>
+                    <p class="text-[10px] leading-relaxed text-[#7D6672] mt-1">混油皮选轻薄化学防晒；用量一元硬币大小，别省。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-[13px] font-extrabold">彩妆品类清单</h3>
+                <span class="text-[8px] font-bold tracking-[0.18em] text-[#C08A9C]">SHOPPING</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+                <span class="text-[10px] font-bold text-[#6E5663] bg-[#FBF7F8] border border-[#F0E4E8] px-2.5 py-1.5 rounded-lg">半哑光持妆粉底</span>
+                <span class="text-[10px] font-bold text-[#6E5663] bg-[#FBF7F8] border border-[#F0E4E8] px-2.5 py-1.5 rounded-lg">蜜桃色遮瑕</span>
+                <span class="text-[10px] font-bold text-[#6E5663] bg-[#FBF7F8] border border-[#F0E4E8] px-2.5 py-1.5 rounded-lg">哑光大地色眼影盘</span>
+                <span class="text-[10px] font-bold text-[#6E5663] bg-[#FBF7F8] border border-[#F0E4E8] px-2.5 py-1.5 rounded-lg">棕色眼线胶笔</span>
+                <span class="text-[10px] font-bold text-[#6E5663] bg-[#FBF7F8] border border-[#F0E4E8] px-2.5 py-1.5 rounded-lg">纤长型睫毛膏</span>
+                <span class="text-[10px] font-bold text-[#6E5663] bg-[#FBF7F8] border border-[#F0E4E8] px-2.5 py-1.5 rounded-lg">杏色 / 豆沙腮红</span>
+                <span class="text-[10px] font-bold text-[#6E5663] bg-[#FBF7F8] border border-[#F0E4E8] px-2.5 py-1.5 rounded-lg">砖红哑光唇膏</span>
+                <span class="text-[10px] font-bold text-[#6E5663] bg-[#FBF7F8] border border-[#F0E4E8] px-2.5 py-1.5 rounded-lg">眉笔 + 眉粉</span>
+            </div>
+
+            <div class="mt-4 bg-[#FDF2F3] border border-[#F6DDE0] rounded-xl p-3">
+                <p class="text-[10px] font-extrabold text-[#C0525E] mb-2 tracking-wider">必须避开的坑</p>
+                <div class="space-y-1.5">
+                    <p class="flex gap-2 text-[10px] text-[#7D5A5E] leading-relaxed"><span class="text-[#D97A86] font-bold">✕</span><span><b class="text-[#5C3438]">长期高浓度刷酸</b>：面颊本来就干，越刷屏障越薄。</span></p>
+                    <p class="flex gap-2 text-[10px] text-[#7D5A5E] leading-relaxed"><span class="text-[#D97A86] font-bold">✕</span><span><b class="text-[#5C3438]">只控油不补水</b>：外油内干根源是缺水，会代偿性分泌更多。</span></p>
+                    <p class="flex gap-2 text-[10px] text-[#7D5A5E] leading-relaxed"><span class="text-[#D97A86] font-bold">✕</span><span><b class="text-[#5C3438]">眼下用太油的眼霜</b>：容易长脂肪粒，也让遮瑕卡粉。</span></p>
+                    <p class="flex gap-2 text-[10px] text-[#7D5A5E] leading-relaxed"><span class="text-[#D97A86] font-bold">✕</span><span><b class="text-[#5C3438]">忽略颈部与耳后</b>：脸和脖子两个色号，比妆容本身更显不精致。</span></p>
+                    <p class="flex gap-2 text-[10px] text-[#7D5A5E] leading-relaxed"><span class="text-[#D97A86] font-bold">✕</span><span><b class="text-[#5C3438]">T 区叠太多层</b>：水 + 精华 + 乳 + 霜 + 防晒全上，必搓泥。</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 个人色彩诊断 -->
+    <section id="color">
+        <div class="flex items-center gap-2 mb-3 px-1 mt-6">
+            <span class="serif-cn text-[15px] font-bold text-[#C08A9C]">04</span>
+            <h2 class="text-[15px] font-extrabold text-[#2B1B22]">个人色彩诊断</h2>
+            <span class="flex-1 h-px bg-[#EADCE1]"></span>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-[20px]" style="background: linear-gradient(135deg, #8B5A2B, #5C1F2B);">🍂</div>
+                <div>
+                    <p class="text-[8px] font-bold tracking-[0.18em] text-[#C08A9C]">DEEP AUTUMN</p>
+                    <p class="text-[15px] font-extrabold text-[#3B2833]">深秋型 · 次选深冬</p>
+                </div>
+            </div>
+            <p class="text-[11px] leading-relaxed text-[#6E5663]">肤色暖调偏黄、发色深棕近黑、瞳色深褐，整体明度偏低、对比度中等偏高。特征是<b class="text-[#3B2833]">「穿深色、暖色、浓郁色最好看」</b>，穿浅淡的糖果色会显得没精神、显黄。</p>
+            <p class="text-[11px] leading-relaxed text-[#6E5663] mt-2">衣柜主线应该是<b class="text-[#B0576F]">低明度 + 暖调 + 中高饱和</b>，而不是浅蓝、奶油黄那一类。</p>
+        </div>
+
+        <div class="card shadow-apple">
+            <p class="text-[10px] font-extrabold text-[#3B2833] mb-2.5">主色 · 大面积使用</p>
+            <div class="grid grid-cols-4 gap-2.5">
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#8B5A2B"></div><span class="text-[9px] text-[#6E5663] font-bold">焦糖棕</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#2F4A3F"></div><span class="text-[9px] text-[#6E5663] font-bold">墨绿</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#22384F"></div><span class="text-[9px] text-[#6E5663] font-bold">藏蓝</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#9C3D32"></div><span class="text-[9px] text-[#6E5663] font-bold">砖红</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#5C1F2B"></div><span class="text-[9px] text-[#6E5663] font-bold">深酒红</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#B08963"></div><span class="text-[9px] text-[#6E5663] font-bold">驼色</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#E3D2BC"></div><span class="text-[9px] text-[#6E5663] font-bold">米杏</span></div>
+            </div>
+
+            <p class="text-[10px] font-extrabold text-[#3B2833] mt-4 mb-2.5">辅助色 · 内搭 / 配饰 / 过渡</p>
+            <div class="grid grid-cols-4 gap-2.5">
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#6B6B3A"></div><span class="text-[9px] text-[#6E5663] font-bold">橄榄绿</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#C9922B"></div><span class="text-[9px] text-[#6E5663] font-bold">姜黄</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#8C8378"></div><span class="text-[9px] text-[#6E5663] font-bold">暖灰</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#F3ECE2"></div><span class="text-[9px] text-[#6E5663] font-bold">奶白</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#5A3B2E"></div><span class="text-[9px] text-[#6E5663] font-bold">咖啡</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#7A8271"></div><span class="text-[9px] text-[#6E5663] font-bold">苔绿灰</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#D9C7A7"></div><span class="text-[9px] text-[#6E5663] font-bold">燕麦</span></div>
+            </div>
+
+            <div class="flex items-center gap-1.5 mt-4 mb-2.5">
+                <p class="text-[10px] font-extrabold text-[#C0525E]">避雷色 · 尽量别靠近脸</p>
+            </div>
+            <div class="grid grid-cols-4 gap-2.5">
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#FF4FA3"></div><span class="text-[9px] text-[#A88A96] font-bold">荧光粉</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#9B4DFF"></div><span class="text-[9px] text-[#A88A96] font-bold">亮紫</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#1E90FF"></div><span class="text-[9px] text-[#A88A96] font-bold">电光蓝</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#7FE3C4"></div><span class="text-[9px] text-[#A88A96] font-bold">薄荷绿</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/10" style="background:#FFFFFF"></div><span class="text-[9px] text-[#A88A96] font-bold">亮面纯白</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#FFE9A8"></div><span class="text-[9px] text-[#A88A96] font-bold">奶油黄</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-full ring-1 ring-black/5" style="background:#FFC1D4"></div><span class="text-[9px] text-[#A88A96] font-bold">樱花粉</span></div>
+            </div>
+
+            <div class="mt-4 bg-[#FBF0F3] rounded-xl p-3">
+                <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#B0576F]">小技巧：</b>很想穿浅色时，把它放在下装或外层，靠近脸的位置仍用米杏、奶白、驼色过渡 —— 既跟得上流行，也不会把肤色衬暗。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05 穿搭 -->
+    <section id="outfit">
+        <div class="flex items-center gap-2 mb-3 px-1 mt-6">
+            <span class="serif-cn text-[15px] font-bold text-[#C08A9C]">05</span>
+            <h2 class="text-[15px] font-extrabold text-[#2B1B22]">穿搭扬长避短</h2>
+            <span class="flex-1 h-px bg-[#EADCE1]"></span>
+        </div>
+
+        <div class="card shadow-apple">
+            <p class="text-[11px] leading-relaxed text-[#6E5663]">175cm 是绝对优势，能撑住长线条和大摆幅。整体接近 <b class="text-[#3B2833]">H 型 + 苹果型倾向</b>（腰腹有肉、四肢比例还行）。策略很明确：<b class="text-[#B0576F]">纵向长线条拉高、领口解决颈部、高腰线避开腰腹</b>。</p>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="bg-[#FBF7F8] rounded-2xl p-3.5 mb-2.5">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-[9px] font-extrabold tracking-[0.18em] text-[#C08A9C]">COMMUTE · 通勤</span>
+                    <span class="text-[9px] font-bold text-[#8E526B] bg-white px-1.5 py-0.5 rounded border border-[#F0E4E8]">公式</span>
+                </div>
+                <h3 class="text-[12px] font-extrabold text-[#3B2833]">长外套 + V 领内搭 + 直筒下装</h3>
+                <p class="text-[10px] leading-relaxed text-[#6E5663] mt-1.5">H 型长西装 / 直筒长外套（膝上 10cm 或小腿中部）<br>+ V 领针织或真丝衬衫<br>+ 高腰直筒西裤 / A 字中长裙<br>+ 同色系乐福鞋与托特包</p>
+                <p class="text-[10px] leading-relaxed text-[#9A8390] mt-2">长外套的纵向线条最高效；V 领把颈部视觉拉长 3–5cm；上下同色系减少横向切割。</p>
+            </div>
+            <div class="bg-[#FBF7F8] rounded-2xl p-3.5 mb-2.5">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-[9px] font-extrabold tracking-[0.18em] text-[#C08A9C]">CASUAL · 休闲</span>
+                    <span class="text-[9px] font-bold text-[#8E526B] bg-white px-1.5 py-0.5 rounded border border-[#F0E4E8]">公式</span>
+                </div>
+                <h3 class="text-[12px] font-extrabold text-[#3B2833]">宽松衬衫 + 直筒裤 + 平底鞋</h3>
+                <p class="text-[10px] leading-relaxed text-[#6E5663] mt-1.5">落肩宽松衬衫（前塞一角）<br>+ 直筒牛仔裤 / 垂感阔腿裤<br>+ 乐福鞋或小白鞋<br>+ 一条细腰带定位高腰</p>
+                <p class="text-[10px] leading-relaxed text-[#9A8390] mt-2">「前塞一角」既遮腰腹又抬高腰线，是苹果型身材最实用的一招；裤线落在脚踝最细处。</p>
+            </div>
+            <div class="bg-[#FBF7F8] rounded-2xl p-3.5">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-[9px] font-extrabold tracking-[0.18em] text-[#C08A9C]">DATE · 约会</span>
+                    <span class="text-[9px] font-bold text-[#8E526B] bg-white px-1.5 py-0.5 rounded border border-[#F0E4E8]">公式</span>
+                </div>
+                <h3 class="text-[12px] font-extrabold text-[#3B2833]">方领收腰长裙 + 细腰带</h3>
+                <p class="text-[10px] leading-relaxed text-[#6E5663] mt-1.5">方领 / V 领收腰连衣长裙（小腿中部）<br>+ 细腰带定位高腰<br>+ 低跟尖头鞋<br>+ 小体积耳饰（不要大垂坠）</p>
+                <p class="text-[10px] leading-relaxed text-[#9A8390] mt-2">方领露出锁骨与肩颈，是最显瘦的领型之一；裙长落在小腿中部，避开最粗处。</p>
+            </div>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="flex items-center justify-between mb-2">
+                <h3 class="text-[13px] font-extrabold">版型选择技巧</h3>
+                <span class="text-[8px] font-bold tracking-[0.18em] text-[#C08A9C]">TIPS</span>
+            </div>
+            <div class="space-y-2.5 mt-1">
+                <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">上宽下窄 / 上窄下宽：</b>上下都宽会显壮，上下都紧会显肉。永远只放宽一边。</p>
+                <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">外套长度：</b>落在小腿中部或膝上 10cm。刚好卡在小腿最粗处，是最显矮的长度。</p>
+                <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">领口开口：</b>到锁骨下方 2–3cm 最合适。太高显脖子短，太低会把注意力压在胸前。</p>
+                <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">避免紧身针织：</b>薄款贴身针织会把肩背厚度全部描出来。选有一定挺度的面料。</p>
+                <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">内浅外深：</b>深色外套压身时，内搭用米杏、奶白把脸提亮。</p>
+                <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">别用横向条纹：</b>竖条纹、纯色、细格纹都更安全。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06 体态优化 -->
+    <section id="posture">
+        <div class="flex items-center gap-2 mb-3 px-1 mt-6">
+            <span class="serif-cn text-[15px] font-bold text-[#C08A9C]">06</span>
+            <h2 class="text-[15px] font-extrabold text-[#2B1B22]">体态优化</h2>
+            <span class="flex-1 h-px bg-[#EADCE1]"></span>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="flex items-center justify-between mb-2">
+                <h3 class="text-[13px] font-extrabold">照片中可见的问题</h3>
+                <span class="text-[8px] font-bold tracking-[0.18em] text-[#C08A9C]">OBSERVED</span>
+            </div>
+            <div class="space-y-2">
+                <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">头部轻微前伸：</b>耳垂位置略在肩线前方，会让下颌线变模糊。</p>
+                <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">双肩微内扣、略有耸肩：</b>锁骨线条不明显，肩膀看起来更「圆」。</p>
+                <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">颈肩交界偏厚：</b>斜方肌上束紧张，视觉上把脖子压短了 2–3cm。</p>
+                <p class="text-[10px] leading-relaxed text-[#6E5663]"><b class="text-[#3B2833]">重心略前倾：</b>站立时身体微微前压，会显得不够挺拔。</p>
+            </div>
+            <p class="text-[9px] text-[#B39FA9] leading-relaxed mt-3">备注：单张正面照的观察结果，仅作训练方向参考，不构成医学诊断。</p>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="grid grid-cols-3 gap-2">
+                <div class="bg-[#FBF0F3] rounded-xl p-2.5 text-center">
+                    <p class="text-[15px] font-extrabold text-[#8E526B]">12–15</p>
+                    <p class="text-[9px] text-[#A88A96] font-bold mt-0.5">分钟 / 天</p>
+                </div>
+                <div class="bg-[#FBF0F3] rounded-xl p-2.5 text-center">
+                    <p class="text-[15px] font-extrabold text-[#8E526B]">2 周</p>
+                    <p class="text-[9px] text-[#A88A96] font-bold mt-0.5">有感觉</p>
+                </div>
+                <div class="bg-[#FBF0F3] rounded-xl p-2.5 text-center">
+                    <p class="text-[15px] font-extrabold text-[#8E526B]">4 周</p>
+                    <p class="text-[9px] text-[#A88A96] font-bold mt-0.5">可见变化</p>
+                </div>
+            </div>
+            <div class="mt-2 bg-[#3B2833] rounded-xl p-3">
+                <p class="text-[10px] leading-relaxed text-white/85"><span class="font-bold text-[#E8C9A0]">最优先：</span>收下巴 + 开肩。同样的脸，肩打开 3cm、脖子立起来，视觉上年轻 4–5 岁。体态是唯一不花钱、不受皮肤状态影响的改造项。</p>
+            </div>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-[13px] font-extrabold">每周落地计划</h3>
+                <span class="text-[8px] font-bold tracking-[0.18em] text-[#C08A9C]">WEEKLY</span>
+            </div>
+            <div class="space-y-0">
+                <div class="flex gap-2.5 py-2.5 border-b border-dashed border-[#F0E4E8]">
+                    <span class="shrink-0 w-8 text-[9px] font-extrabold text-[#B0576F] bg-[#FBF0F3] rounded-md py-1 text-center mt-0.5">周一</span>
+                    <div><p class="text-[10px] font-bold text-[#3B2833] leading-snug">颈肩放松</p><p class="text-[9px] text-[#7D6672] leading-relaxed mt-0.5">斜方肌上束拉伸 3×30 秒、泡沫轴滚上背 2 分钟、靠墙站 2 分钟。拉伸时肩膀下沉，别用脖子发力。</p></div>
+                </div>
+                <div class="flex gap-2.5 py-2.5 border-b border-dashed border-[#F0E4E8]">
+                    <span class="shrink-0 w-8 text-[9px] font-extrabold text-[#B0576F] bg-[#FBF0F3] rounded-md py-1 text-center mt-0.5">周二</span>
+                    <div><p class="text-[10px] font-bold text-[#3B2833] leading-snug">核心稳定</p><p class="text-[9px] text-[#7D6672] leading-relaxed mt-0.5">死虫 10 次×3 组、平板支撑 30 秒×3 组。腰不要塌，肋骨收住。</p></div>
+                </div>
+                <div class="flex gap-2.5 py-2.5 border-b border-dashed border-[#F0E4E8]">
+                    <span class="shrink-0 w-8 text-[9px] font-extrabold text-[#B0576F] bg-[#FBF0F3] rounded-md py-1 text-center mt-0.5">周三</span>
+                    <div><p class="text-[10px] font-bold text-[#3B2833] leading-snug">开肩</p><p class="text-[9px] text-[#7D6672] leading-relaxed mt-0.5">门框胸肌拉伸 2×30 秒、弹力带面拉 12 次×3 组。想象用肩胛骨夹住一支笔。</p></div>
+                </div>
+                <div class="flex gap-2.5 py-2.5 border-b border-dashed border-[#F0E4E8]">
+                    <span class="shrink-0 w-8 text-[9px] font-extrabold text-[#B0576F] bg-[#FBF0F3] rounded-md py-1 text-center mt-0.5">周四</span>
+                    <div><p class="text-[10px] font-bold text-[#3B2833] leading-snug">颈肩放松 + 收下巴</p><p class="text-[9px] text-[#7D6672] leading-relaxed mt-0.5">同周一 + 收下巴 10 次×3 组。是「双下巴」式，不是抬头，后脑往后顶。</p></div>
+                </div>
+                <div class="flex gap-2.5 py-2.5 border-b border-dashed border-[#F0E4E8]">
+                    <span class="shrink-0 w-8 text-[9px] font-extrabold text-[#B0576F] bg-[#FBF0F3] rounded-md py-1 text-center mt-0.5">周五</span>
+                    <div><p class="text-[10px] font-bold text-[#3B2833] leading-snug">下肢与臀</p><p class="text-[9px] text-[#7D6672] leading-relaxed mt-0.5">臀桥 15 次×3 组、提踵 20 次×2 组。臀有力，骨盆才不会前倾。</p></div>
+                </div>
+                <div class="flex gap-2.5 py-2.5 border-b border-dashed border-[#F0E4E8]">
+                    <span class="shrink-0 w-8 text-[9px] font-extrabold text-[#B0576F] bg-[#FBF0F3] rounded-md py-1 text-center mt-0.5">周六</span>
+                    <div><p class="text-[10px] font-bold text-[#3B2833] leading-snug">全身循环</p><p class="text-[9px] text-[#7D6672] leading-relaxed mt-0.5">靠墙站 2 分钟 + 开肩 + 核心 + 臀桥各 1 轮。轻量，重点是每天回到「正位」。</p></div>
+                </div>
+                <div class="flex gap-2.5 pt-2.5">
+                    <span class="shrink-0 w-8 text-[9px] font-extrabold text-[#B0576F] bg-[#FBF0F3] rounded-md py-1 text-center mt-0.5">周日</span>
+                    <div><p class="text-[10px] font-bold text-[#3B2833] leading-snug">放松日</p><p class="text-[9px] text-[#7D6672] leading-relaxed mt-0.5">全身拉伸 10 分钟、肋间呼吸 5 分钟。吸气 4 秒肋骨向两侧打开，呼气 6 秒。</p></div>
+                </div>
+            </div>
+            <div class="mt-3 bg-[#FFF8EB] border border-[#F5E4C0] rounded-xl p-3">
+                <p class="text-[10px] leading-relaxed text-[#8A6A2F]"><b>⚠ 注意：</b>不要做快速甩颈、过度后仰这类动作。现在的颈肩是「紧张」不是「无力」，先放松、再练力量，顺序反了会更僵。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 07 效果模拟 + 执行节奏 -->
+    <section id="plan">
+        <div class="flex items-center gap-2 mb-3 px-1 mt-6">
+            <span class="serif-cn text-[15px] font-bold text-[#C08A9C]">07</span>
+            <h2 class="text-[15px] font-extrabold text-[#2B1B22]">效果模拟 & 执行节奏</h2>
+            <span class="flex-1 h-px bg-[#EADCE1]"></span>
+        </div>
+
+        <div class="card shadow-apple">
+            <p class="text-[11px] leading-relaxed text-[#6E5663] mb-3">保留你的脸型、眼型、鼻子和唇形，只调整了发型比例、妆容质感、服装色彩。</p>
+            <div class="grid grid-cols-2 gap-2">
+                <div class="bg-[#FBF7F8] rounded-xl p-2.5 border border-[#F3E9ED]">
+                    <p class="text-[9px] font-bold text-[#B0576F]">比例</p>
+                    <p class="text-[9px] text-[#7D6672] leading-snug mt-1">八字刘海遮去额头 1/3，三庭更接近均衡。</p>
+                </div>
+                <div class="bg-[#FBF7F8] rounded-xl p-2.5 border border-[#F3E9ED]">
+                    <p class="text-[9px] font-bold text-[#B0576F]">发量</p>
+                    <p class="text-[9px] text-[#7D6672] leading-snug mt-1">发根撑起后颅顶变高，脸窄了一圈。</p>
+                </div>
+                <div class="bg-[#FBF7F8] rounded-xl p-2.5 border border-[#F3E9ED]">
+                    <p class="text-[9px] font-bold text-[#B0576F]">神态</p>
+                    <p class="text-[9px] text-[#7D6672] leading-snug mt-1">眉峰后移 + 内眼线，眼神从疲惫变有焦点。</p>
+                </div>
+                <div class="bg-[#FBF7F8] rounded-xl p-2.5 border border-[#F3E9ED]">
+                    <p class="text-[9px] font-bold text-[#B0576F]">肤色</p>
+                    <p class="text-[9px] text-[#7D6672] leading-snug mt-1">雾面底妆压住 T 区反光，砖红唇托起气色。</p>
+                </div>
+                <div class="bg-[#FBF7F8] rounded-xl p-2.5 border border-[#F3E9ED]">
+                    <p class="text-[9px] font-bold text-[#B0576F]">轮廓</p>
+                    <p class="text-[9px] text-[#7D6672] leading-snug mt-1">山根轻修容 + 鼻头高光，面中立体感回来。</p>
+                </div>
+                <div class="bg-[#FBF7F8] rounded-xl p-2.5 border border-[#F3E9ED]">
+                    <p class="text-[9px] font-bold text-[#B0576F]">气质</p>
+                    <p class="text-[9px] text-[#7D6672] leading-snug mt-1">雾霾蓝、真丝质感、没有多余装饰。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-apple">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-[13px] font-extrabold">五周执行节奏</h3>
+                <span class="text-[8px] font-bold tracking-[0.18em] text-[#C08A9C]">TIMELINE</span>
+            </div>
+            <div class="relative pl-4">
+                <div class="absolute left-[5px] top-2 bottom-2 w-px bg-[#EADCE1]"></div>
+
+                <div class="relative pl-5 pb-4">
+                    <span class="absolute left-0 top-1 w-2.5 h-2.5 rounded-full bg-[#C76D87] ring-4 ring-white"></span>
+                    <p class="text-[10px] font-extrabold text-[#B0576F]">第 1 周</p>
+                    <p class="text-[10px] text-[#6E5663] leading-relaxed mt-0.5">先剪发型（收益最大、成本最低）、补眉形。做完立刻觉得「像换了个人」。</p>
+                </div>
+                <div class="relative pl-5 pb-4">
+                    <span class="absolute left-0 top-1 w-2.5 h-2.5 rounded-full bg-[#C76D87] ring-4 ring-white"></span>
+                    <p class="text-[10px] font-extrabold text-[#B0576F]">第 2 周</p>
+                    <p class="text-[10px] text-[#6E5663] leading-relaxed mt-0.5">建立新的底妆流程，重点练「T 区薄、面颊稳」。同时开始体态打卡。</p>
+                </div>
+                <div class="relative pl-5 pb-4">
+                    <span class="absolute left-0 top-1 w-2.5 h-2.5 rounded-full bg-[#C76D87] ring-4 ring-white"></span>
+                    <p class="text-[10px] font-extrabold text-[#B0576F]">第 3–4 周</p>
+                    <p class="text-[10px] text-[#6E5663] leading-relaxed mt-0.5">衣橱按深秋色板做一次筛选，把冲突的浅荧光色移到下装或外层。</p>
+                </div>
+                <div class="relative pl-5">
+                    <span class="absolute left-0 top-1 w-2.5 h-2.5 rounded-full bg-[#8E526B] ring-4 ring-white"></span>
+                    <p class="text-[10px] font-extrabold text-[#B0576F]">第 5 周起</p>
+                    <p class="text-[10px] text-[#6E5663] leading-relaxed mt-0.5">进入维护期。护肤只保留「修护 + 温和提亮」两条线，不要加新猛药。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <div class="text-center py-6">
+        <p class="serif-cn text-[13px] text-[#8E526B]">放大辨识度，而不是覆盖它。</p>
+        <a href="#top" class="inline-block mt-3 text-[10px] font-bold text-[#A88A96] active:text-[#B0576F]">回到顶部 ↑</a>
+    </div>
+    <p class="text-center text-[9px] text-[#C0AAB3] pb-4">参考建议 · 不构成医学诊断</p>
+
+</body>
+</html>
